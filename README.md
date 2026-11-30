@@ -1,47 +1,53 @@
-# colors-of-a-film-rust
+# Colors of a Film (Rust)
 
-## Details
+Create a color palette image from a video. Each video frame contributes its
+average color, arranged from left to right in the output PNG. The image is then
+resized to the requested dimensions.
 
-My was my first Rust project where I wanted to implement a small application to get to know the language better.
-The "colors-of-a-film" application is already implemented in Python (e.g. here: https://github.com/sacert/Colors-of-Film).
-Such a project is a nice way to get into practical experience in a language as it involves not only the Standard system packages but third-party packages (such as _rust-opencv_) as well.
+This is a small Rust implementation inspired by
+[Colors of Film](https://github.com/sacert/Colors-of-Film).
 
-## Dependencies
+## Requirements
 
-Install Rust for your OS.
-Windows might be tricky as the _rust-opencv_ package may involve some fiddling around.
-However, Linux' rust support seems great at the moment.
+- Rust and Cargo (stable; Rust 1.85 or newer for the 2024 edition)
+- FFmpeg available on your `PATH`
+
+FFmpeg performs video decoding and is a runtime requirement. OpenCV development
+libraries are not needed to compile this project.
+
+## Build
+
+```sh
+cargo build --release
+```
 
 ## Usage
 
-Colors-of-a-film 0.1.0
-Florian Teich
-Generate color palette of a given video file.
+```sh
+cargo run --release -- --input sample_video.mp4 --output output.png
+```
 
-USAGE:
-    rust-colors-of-film [OPTIONS]
+Options:
 
-FLAGS:
-        --help       Prints help information
-    -V, --version    Prints version information
+```text
+-i, --input <INPUT>     Input video file [default: sample_video.mp4]
+-o, --output <OUTPUT>   Output PNG image [default: output.png]
+-w, --width <WIDTH>     Output width in pixels [default: 1024]
+-H, --height <HEIGHT>   Output height in pixels [default: 64]
+-V, --version           Print version
+    --help              Print help
+```
 
-OPTIONS:
-    -h, --height <h>         Height of output image [default: 64]
-    -i, --input <input>      The input video file
-    -o, --output <output>    The output video file
-    -w, --width <w>          Width of output image [default: 1024]
+For example, create a 1600-by-90 palette:
 
-For a quck setup of the environment:
+```sh
+./target/release/rust-colors-of-film -i movie.mp4 -o palette.png -w 1600 -H 90
+```
 
-`cargo run`
+The output path must have an image format supported by the `image` crate. PNG
+is recommended and is used by default.
 
-For a compilation, run:
-`cargo build`
+## Example
 
-## Results
-
-Here is an example of the output of the program for the provided video ("sample_video.mp4") only containing a single scene:
-
-![output.png](output.png)
-
-Especially for more complex videos (or entire movies), the images look stunning!
+The repository includes `sample_video.mp4` and `output.png` as an example input
+and result.
